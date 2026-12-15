@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة SAWT</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="admin-page">
+
+    <header class="admin-header">
+        <h2>SAWT <span>إدارة المنصة</span></h2>
+
+        <nav>
+            <a href="index.html">الرئيسية</a>
+            <button type="button" id="adminLogoutBtn">تسجيل الخروج</button>
+        </nav>
+    </header>
+
+    <main class="admin-container">
+
+        <section class="admin-welcome">
+            <h1>لوحة إدارة SAWT</h1>
+            <p>إدارة المنظمات والبلاغات المجتمعية من مكان واحد.</p>
+        </section>
+
+        <section class="admin-stats">
+
+            <div class="admin-stat">
+                <h3>طلبات المنظمات</h3>
+                <p id="pendingOrganizationsCount">0</p>
+            </div>
+
+            <div class="admin-stat">
+                <h3>المنظمات المعتمدة</h3>
+                <p id="approvedOrganizationsCount">0</p>
+            </div>
+
+            <div class="admin-stat">
+                <h3>إجمالي البلاغات</h3>
+                <p id="totalReportsCount">0</p>
+            </div>
+
+        </section>
+
+        <section class="admin-organizations">
+            <h2>طلبات تسجيل المنظمات</h2>
+            <div id="pendingOrganizationsList"></div>
+        </section>
+
+        <section class="admin-reports">
+            <div class="admin-section-header">
+                <h2>إدارة البلاغات في المنصة</h2>
+
+                <div class="admin-filters">
+                    <input type="search" id="adminReportSearch" placeholder="ابحث بالعنوان أو الموقع أو التصنيف...">
+                    <select id="adminStatusFilter" aria-label="تصفية البلاغات حسب الحالة">
+                        <option value="all">جميع الحالات</option>
+                        <option value="قيد المراجعة">قيد المراجعة</option>
+                        <option value="قيد التنفيذ">قيد التنفيذ</option>
+                        <option value="قيد المعالجة">قيد المعالجة</option>
+                        <option value="مكتمل">مكتمل / تم الحل</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-responsive" id="adminReportsList"></div>
+        </section>
+
+    </main>
+
+    <script src="js/admin.js"></script>
+
+</body>
+</html>

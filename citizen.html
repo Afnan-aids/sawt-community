@@ -1,0 +1,78 @@
+<script>
+    const currentUser = JSON.parse(
+        localStorage.getItem("sawtCurrentUser") || "null"
+    );
+
+    if (!currentUser || currentUser.type !== "citizen") {
+        window.location.href = "login.html";
+    } else {
+        document.getElementById("welcomeName").textContent =
+            "مرحبًا، " + currentUser.name + " 👋";
+
+        let reports = [];
+        try {
+            reports = JSON.parse(localStorage.getItem("sawtReports") || "[]");
+        } catch (e) {
+            reports = [];
+        }
+
+        const isSolved = status => ["تم الحل", "مكتمل", "تمت المعالجة"].includes(status);
+        const isPending = status => !isSolved(status);
+
+        const myReports = reports.filter(report => report.userEmail === currentUser.email);
+
+        document.getElementById("myTotal").textContent = myReports.length;
+        document.getElementById("myPending").textContent =
+            myReports.filter(report => isPending(report.status || "قيد المراجعة")).length;
+        document.getElementById("mySolved").textContent =
+            myReports.filter(report => isSolved(report.status)).length;
+
+        const list = document.getElementById("myReportsList");
+
+        if (myReports.length > 0) {
+            list.innerHTML = "";
+
+            myReports.slice().reverse().forEach(function (report) {
+                const card = document.createElement("div");
+                card.className = "citizen-report-card";
+
+                const title = document.createElement("h3");
+                title.textContent = report.title;
+
+                const category = document.createElement("p");
+                category.textContent = "التصنيف: " + (report.category || "عام");
+
+                const location = document.createElement("p");
+                location.textContent = "الموقع: " + (report.location || "غير محدد");
+
+                const status = document.createElement("span");
+                status.className = "citizen-status";
+                status.textContent = report.status || "قيد المراجعة";
+
+                card.append(title, category, location);
+
+                if (report.assignedOrganization) {
+                    const org = document.createElement("p");
+                    org.textContent = "الجهة المتولية: " + report.assignedOrganization;
+                    card.append(org);
+                }
+
+                if (report.image) {
+                    const img = document.createElement("img");
+                    img.src = report.image;
+                    img.alt = report.title || "صورة البلاغ";
+                    img.className = "report-image";
+                    card.append(img);
+                }
+
+                card.append(status);
+                list.appendChild(card);
+            });
+        }
+    }
+
+    document.getElementById("logoutBtn").addEventListener("click", function () {
+        localStorage.removeItem("sawtCurrentUser");
+        window.location.href = "login.html";
+    });
+</script>

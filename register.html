@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إنشاء حساب | SAWT</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="register-page">
+
+    <header>
+        <h2>SAWT صوت</h2>
+        <nav>
+            <a href="index.html">الرئيسية</a>
+            <a href="login.html">تسجيل الدخول</a>
+        </nav>
+    </header>
+
+    <section class="register-section">
+
+        <div class="register-box">
+
+            <h1>انضم إلى صوت 💚</h1>
+            <p>اختر نوع الحساب للبدء</p>
+
+            <form id="registerForm">
+
+                <div class="account-types">
+
+                    <label class="account-option">
+                        <input type="radio" name="accountType"
+                            value="citizen" checked>
+                        <span>👤</span>
+                        <strong>مواطن</strong>
+                        <small>أرسل بلاغاتك وتابعها</small>
+                    </label>
+
+                    <label class="account-option">
+                        <input type="radio" name="accountType"
+                            value="organization">
+                        <span>🏢</span>
+                        <strong>منظمة</strong>
+                        <small>ساهم في حل مشكلات المجتمع</small>
+                    </label>
+
+                </div>
+
+                <div id="nameField">
+                    <label for="fullName">الاسم</label>
+                    <input type="text" id="fullName"
+                        placeholder="أدخل اسمك" required>
+                </div>
+
+                <label for="registerEmail">البريد الإلكتروني</label>
+                <input type="email" id="registerEmail"
+                    placeholder="example@email.com" required>
+
+                <label for="registerPassword">كلمة المرور</label>
+                <input type="password" id="registerPassword"
+                    placeholder="أدخل كلمة المرور" required>
+
+                <button type="submit">إنشاء الحساب</button>
+
+                <p id="registerMessage"></p>
+
+            </form>
+
+            <p class="login-link">
+                لديك حساب بالفعل؟
+                <a href="login.html">تسجيل الدخول</a>
+            </p>
+
+        </div>
+
+    </section>
+
+    <footer>
+        <p>SAWT © 2026 - صوت المجتمع</p>
+    </footer>
+
+    <script>
+        const accountTypes = document.querySelectorAll(
+            'input[name="accountType"]'
+        );
+
+        const nameField = document.getElementById("nameField");
+        const fullName = document.getElementById("fullName");
+
+        accountTypes.forEach(function (option) {
+
+            option.addEventListener("change", function () {
+
+                if (this.value === "organization") {
+                    fullName.placeholder = "أدخل اسم المنظمة";
+                } else {
+                    fullName.placeholder = "أدخل اسمك";
+                }
+
+            });
+
+        });
+        // Save new account
+const registerForm = document.getElementById("registerForm");
+
+registerForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const accountType = document.querySelector(
+        'input[name="accountType"]:checked'
+    ).value;
+
+    const name = document.getElementById("fullName").value.trim();
+
+    const email = document.getElementById("registerEmail")
+        .value.trim().toLowerCase();
+
+    const password = document.getElementById("registerPassword").value;
+
+    const message = document.getElementById("registerMessage");
+
+    // Get saved users
+    const users = JSON.parse(
+        localStorage.getItem("sawtUsers") || "[]"
+    );
+
+    // Check duplicate email
+    const existingUser = users.find(function(user) {
+        return user.email === email;
+    });
+
+    if (existingUser) {
+        message.textContent = "هذا البريد الإلكتروني مسجل مسبقًا.";
+        message.style.color = "#FF6B6B";
+        return;
+    }
+
+    // Create account
+    const newUser = {
+        id: Date.now(),
+        name: name,
+        email: email,
+        password: password,
+        type: accountType,
+        status: accountType === "citizen"
+            ? "active"
+            : "pending"
+    };
+
+    users.push(newUser);
+
+    localStorage.setItem("sawtUsers", JSON.stringify(users));
+
+    if (accountType === "organization") {
+        message.textContent =
+            "تم إرسال طلب المنظمة بنجاح. حسابك بانتظار موافقة إدارة SAWT.";
+    } else {
+        message.textContent =
+            "تم إنشاء حسابك بنجاح! يمكنك تسجيل الدخول الآن.";
+    }
+
+    message.style.color = "#13B8A6";
+
+});
+    </script>
+
+</body>
+</html>

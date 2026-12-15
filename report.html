@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>إرسال بلاغ | SAWT</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <h2>SAWT <span>صوت</span></h2>
+        </div>
+
+        <nav>
+            <a href="index.html">الرئيسية</a>
+            <a href="index.html#about">عن صوت</a>
+            <a href="index.html#reports">البلاغات</a>
+            <a href="citizen.html">حسابي</a>
+        </nav>
+
+        <a href="index.html" class="report-btn">
+            العودة للرئيسية
+        </a>
+    </header>
+
+    <!-- Report Form -->
+    <section class="report-section">
+
+        <div class="report-heading">
+            <h1>أوصل صوتك إلينا</h1>
+            <p>
+                ساعدنا في تحسين مجتمعك من خلال الإبلاغ عن المشكلات.
+            </p>
+        </div>
+
+        <form class="report-form" id="reportForm">
+
+            <label>عنوان المشكلة</label>
+            <input type="text" name="title" required
+                   placeholder="مثلاً: تراكم النفايات في الحي">
+        
+            <label>نوع المشكلة</label>
+            <select name="category" required>
+                <option value="">اختر نوع المشكلة</option>
+                <option value="مياه">مشكلة مياه</option>
+                <option value="كهرباء">مشكلة كهرباء</option>
+                <option value="نظافة">تراكم النفايات</option>
+                <option value="طرق">تلف الطرق</option>
+                <option value="سلامة عامة">مشكلة سلامة عامة</option>
+                <option value="أخرى">أخرى</option>
+            </select>
+        
+            <label>وصف المشكلة</label>
+            <textarea name="description" rows="5"
+                      required placeholder="اشرح المشكلة بالتفصيل..."></textarea>
+        
+            <label>الموقع</label>
+            <input type="text" name="location" required
+                   placeholder="المدينة والحي">
+        
+            <label>إرفاق صورة</label>
+            <input type="file" name="image" accept="image/*">
+        
+            <label>اسم المبلّغ (اختياري)</label>
+            <input type="text" name="reporter"
+                   placeholder="اكتب اسمك">
+        
+            <button type="submit" class="submit-btn">
+                إرسال البلاغ
+            </button>
+        
+            <p id="successMessage"></p>
+        
+        </form>
+
+    </section>
+
+    <footer>
+        <p>SAWT © 2026 - صوت المجتمع</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+
+</body>
+</html>
